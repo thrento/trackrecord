@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -7,7 +8,7 @@ body {
     background-color: #1D1616;
     color: #F5F7FA;
 }
-
+/*header styles*/
 header {
     background-color: #242B36;
     font-family: "Bungee", sans-serif;
@@ -16,7 +17,6 @@ header {
     justify-content: space-between;
     align-items: center;
 }
-
 header h1 {
     margin: 0;
     font-size: 28px;
@@ -45,7 +45,7 @@ header h1 a {
     transition: color 0.3s ease;
     transform: scale(1.15);
 }
-
+/*main styles*/
 main {
     padding: 40px 5%;
 }
@@ -56,7 +56,7 @@ main>img {
     height: auto;
     margin: 0 auto 30px;
 }
-
+/*index.html styles*/
 #welcome {
     display: flex;
     flex-direction: column;
@@ -264,6 +264,7 @@ main>img {
     transform: scale(1.15);
 }
 
+/*login.html & register.html styles*/
 #login,
 #register {
     background-color: #2D2020;
@@ -349,6 +350,7 @@ main>img {
     text-decoration: underline;
 }
 
+/*songs.html & users.html styles */
 #song-search,
 #user-search {
     max-width: 900px;
@@ -563,7 +565,7 @@ main>img {
     color: #D84040;
     margin-top: 20px;
 }
-
+/*profile.html styles */
 #profile-header {
     max-width: 1000px;
     margin: 30px auto;
@@ -652,7 +654,7 @@ main>img {
     background-color: #A52A2A;
     transform: translateY(-3px);
 }
-
+/*library.html styles*/
 #library-header {
     max-width: 900px;
     margin: 30px auto;
@@ -867,7 +869,7 @@ footer {
 #footernav a:hover {
     color: #D84040;
 }
-
+/*media queries for tablets*/
 @media (min-width: 700px) and (max-width: 1024px) {
     header {
         padding: 15px 3%;
@@ -991,6 +993,7 @@ footer {
     }
 }
 
+/*media queries for phones*/
 @media (max-width: 600px) {
     header {
         flex-direction: column;
@@ -1306,6 +1309,7 @@ footer {
     }
 }
 
+/*media queries for small phones*/
 @media (max-width: 480px) {
 
     #library-header,

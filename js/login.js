@@ -4,7 +4,8 @@ const loginMessage = document.getElementById("login-message");
 loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+    const email = document.getElementById("email").value
+    console.log(email)
     const password = document.getElementById("password").value;
 
     const submitButton = loginForm.querySelector('button[type="submit"]');
