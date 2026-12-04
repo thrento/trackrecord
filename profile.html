@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>musicfan101 - TrackRecord</title>
+    <title>My Profile - TrackRecord</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
                 <li><a href="login.html">Login</a></li>
                 <li><a href="register.html">Create Account</a></li>
                 <li><a href="songs.html">Discover Songs</a></li>
-                <li><a href="users.html">Discover Users</a></li>
+                <li><a href="profile.html">My Profile</a></li>
             </ul>
         </nav>
     </header>
@@ -30,7 +30,7 @@
         <section id="profile-header">
             <div class="profile-avatar">👤</div>
             <div class="profile-info">
-                <h2>musicfan01</h2>
+                <h2 id="profile-username">Loading...</h2>
                 <p>TrackRecord Member</p>
             </div>
         </section>
@@ -107,6 +107,12 @@
         </nav>
         <p>&copy; 2026 TrackRecord. All rights reserved.</p>
     </footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="js/firebaseconfig.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/profile.js"></script>
 </body>
 
 </html>

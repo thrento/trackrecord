@@ -350,35 +350,30 @@ main>img {
     text-decoration: underline;
 }
 
-/*songs.html & users.html styles */
-#song-search,
-#user-search {
+/*songs.html*/
+#song-search {
     max-width: 900px;
     margin: 30px auto 50px;
     text-align: center;
 }
 
-#song-search h2,
-#user-search h2 {
+#song-search h2 {
     font-size: 32px;
     margin-bottom: 10px;
 }
 
-#song-search p,
-#user-search p {
+#song-search p {
     color: #BBBBBB;
     margin-bottom: 30px;
 }
 
-#search-form,
-#user-search-form {
+#search-form {
     display: flex;
     gap: 10px;
     width: 100%;
 }
 
-#song-input,
-#user-input {
+#song-input {
     flex: 1;
     min-width: 0;
     padding: 15px;
@@ -389,14 +384,12 @@ main>img {
     font-size: 16px;
 }
 
-#song-input:focus,
-#user-input:focus {
+#song-input:focus {
     outline: 2px solid #D84040;
     outline-offset: 1px;
 }
 
-#search-form button,
-#user-search-form button {
+#search-form button {
     background-color: #D84040;
     color: white;
     border: none;
@@ -406,8 +399,7 @@ main>img {
     transition: background-color 0.3s ease;
 }
 
-#search-form button:hover,
-#user-search-form button:hover {
+#search-form button:hover {
     background-color: #A52A2A;
 }
 
@@ -484,87 +476,6 @@ main>img {
     transform: scale(1.08);
 }
 
-#user-results {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-#user-results h2 {
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.user-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.user-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    background-color: #2D2020;
-    padding: 15px;
-    border-radius: 8px;
-    transition: background-color 0.3s ease;
-}
-
-.user-row:hover {
-    background-color: #3A2929;
-}
-
-.user-avatar {
-    width: 65px;
-    height: 65px;
-    background-color: #483535;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    flex-shrink: 0;
-}
-
-.user-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.user-info h3 {
-    margin: 0 0 8px;
-    font-size: 18px;
-    overflow-wrap: anywhere;
-}
-
-.user-info p {
-    color: #BBBBBB;
-    font-size: 14px;
-    margin: 0;
-}
-
-.view-profile {
-    display: inline-block;
-    background-color: #D84040;
-    color: #FFFFFF;
-    text-decoration: none;
-    padding: 12px 18px;
-    border-radius: 6px;
-    font-size: 14px;
-    white-space: nowrap;
-    transition: background-color 0.3s ease,
-        transform 0.3s ease;
-}
-
-.view-profile:hover {
-    background-color: #A52A2A;
-    transform: scale(1.05);
-}
-
-#user-message {
-    color: #D84040;
-    margin-top: 20px;
-}
 /*profile.html styles */
 #profile-header {
     max-width: 1000px;
