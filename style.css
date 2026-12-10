@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -8,6 +7,7 @@ body {
     background-color: #1D1616;
     color: #F5F7FA;
 }
+
 /*header styles*/
 header {
     background-color: #242B36;
@@ -17,6 +17,7 @@ header {
     justify-content: space-between;
     align-items: center;
 }
+
 header h1 {
     margin: 0;
     font-size: 28px;
@@ -45,6 +46,7 @@ header h1 a {
     transition: color 0.3s ease;
     transform: scale(1.15);
 }
+
 /*main styles*/
 main {
     padding: 40px 5%;
@@ -56,6 +58,7 @@ main>img {
     height: auto;
     margin: 0 auto 30px;
 }
+
 /*index.html styles*/
 #welcome {
     display: flex;
@@ -476,6 +479,16 @@ main>img {
     transform: scale(1.08);
 }
 
+#search-message {
+    color: #BBBBBB;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+#search-message:empty {
+    display: none;
+}
+
 /*profile.html styles */
 #profile-header {
     max-width: 1000px;
@@ -565,6 +578,7 @@ main>img {
     background-color: #A52A2A;
     transform: translateY(-3px);
 }
+
 /*library.html styles*/
 #library-header {
     max-width: 900px;
@@ -780,6 +794,7 @@ footer {
 #footernav a:hover {
     color: #D84040;
 }
+
 /*media queries for tablets*/
 @media (min-width: 700px) and (max-width: 1024px) {
     header {

@@ -25,6 +25,7 @@
             </ul>
         </nav>
     </header>
+
     <main>
         <section id="song-search">
             <h2>Discover Songs</h2>
@@ -35,34 +36,24 @@
                 <button type="submit">Search</button>
             </form>
         </section>
+
         <section id="search-results">
             <h2>Search Results</h2>
+
+            <p id="search-message" role="status" aria-live="polite">
+                Search for a song or artist to get started!
+            </p>
+
             <div class="song-list">
-                <article class="song-row">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/dd/50/c7/dd50c790-99ac-d3d0-5ab8-e3891fb8fd52/634904032463.png/100x100bb.jpg"
-                        alt="In Rainbows album cover" class="song-artwork">
-                    <div class="song-info">
-                        <h3>Weird Fishes/Arpeggi</h3>
-                        <p>Radiohead</p>
-                        <p class="song-album">In Rainbows</p>
-                    </div>
-                    <button type="button" class="add-review" aria-label="Review Weird Fishes/Arpeggi">+</button>
-                </article>
-                <article class="song-row">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/100x100bb.jpg"
-                        alt="Discovery album cover" class="song-artwork">
-                    <div class="song-info">
-                        <h3>Digital Love</h3>
-                        <p>Daft Punk</p>
-                        <p class="song-album">In Rainbows</p>
-                    </div>
-                    <button type="button" class="add-review" aria-label="Review Digital Love">+</button>
-                </article>
+
             </div>
         </section>
+
         <section id="review-panel" hidden>
+            <!-- We'll build the review interface next -->
         </section>
     </main>
+
     <footer>
         <nav id="footernav">
             <ul>
@@ -77,6 +68,7 @@
         <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
         <script src="js/firebaseconfig.js"></script>
+        <script src="js/songs.js"></script>
         <script src="js/navigation.js"></script>
 </body>
 
