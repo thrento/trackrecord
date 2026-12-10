@@ -489,6 +489,37 @@ main>img {
     display: none;
 }
 
+/* Load More Songs */
+#load-more-songs {
+    display: block;
+    margin: 30px auto;
+    padding: 14px 30px;
+    background-color: #D84040;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+#load-more-songs:hover {
+    background-color: #A52A2A;
+    transform: translateY(-3px);
+}
+
+/* Ensure the hidden attribute works */
+#load-more-songs[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    #load-more-songs {
+        width: 100%;
+    }
+}
+
 /*profile.html styles */
 #profile-header {
     max-width: 1000px;

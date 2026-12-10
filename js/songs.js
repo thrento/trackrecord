@@ -3,6 +3,10 @@ const searchForm = document.getElementById("search-form");
 const songInput = document.getElementById("song-input");
 const songList = document.querySelector(".song-list");
 const searchMessage = document.getElementById("search-message");
+const loadMoreButton = document.getElementById("load-more-songs");
+
+const SONGS_PER_PAGE = 25;
+let displayedSongs = 0;
 
 // Store the latest search results for our review feature
 let searchResults = [];
@@ -20,6 +24,8 @@ searchForm.addEventListener("submit", async function (event) {
 
     songList.replaceChildren();
     searchResults = [];
+    displayedSongs = 0;
+    loadMoreButton.hidden = true;
     searchMessage.textContent = "Searching for songs...";
 
     try {
@@ -28,7 +34,7 @@ searchForm.addEventListener("submit", async function (event) {
         url.searchParams.set("term", searchTerm);
         url.searchParams.set("media", "music");
         url.searchParams.set("entity", "song");
-        url.searchParams.set("limit", "25");
+        url.searchParams.set("limit", "100");
 
         const response = await fetch(url);
 
@@ -52,30 +58,25 @@ searchForm.addEventListener("submit", async function (event) {
 });
 
 // Display the returned songs
-function displaySongs(songs) {
-    songList.replaceChildren();
 
-    if (songs.length === 0) {
-        searchMessage.textContent = "No songs found.";
-        return;
-    }
+function displaySongs() {
 
-    searchMessage.textContent =
-        `${songs.length} songs found.`;
+    // Get the next batch of songs
+    const nextSongs = searchResults.slice(
+        displayedSongs,
+        displayedSongs + SONGS_PER_PAGE
+    );
 
-    songs.forEach(function (song, index) {
+    nextSongs.forEach(function (song) {
 
-        // Create song row
         const songRow = document.createElement("article");
         songRow.className = "song-row";
 
-        // Album artwork
         const artwork = document.createElement("img");
         artwork.className = "song-artwork";
         artwork.src = song.artworkUrl100 || "";
         artwork.alt = `${song.collectionName || "Song"} artwork`;
 
-        // Song information container
         const songInfo = document.createElement("div");
         songInfo.className = "song-info";
 
@@ -96,17 +97,28 @@ function displaySongs(songs) {
         addButton.type = "button";
         addButton.className = "add-review";
         addButton.textContent = "+";
+
         addButton.setAttribute(
             "aria-label",
             `Review ${song.trackName}`
         );
 
-        // Review form will be connected next
         addButton.addEventListener("click", function () {
-            console.log("Selected song:", searchResults[index]);
+            console.log("Selected song:", song);
         });
 
         songRow.append(artwork, songInfo, addButton);
         songList.appendChild(songRow);
     });
+
+    // Update number of displayed songs
+    displayedSongs += nextSongs.length;
+
+    // Show or hide Load More
+    loadMoreButton.hidden =
+        displayedSongs >= searchResults.length;
+
+    // Update search message
+    searchMessage.textContent =
+        `Showing ${displayedSongs} of ${searchResults.length} songs.`;
 }
