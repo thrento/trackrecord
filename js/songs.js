@@ -7,11 +7,9 @@ const loadMoreButton = document.getElementById("load-more-songs");
 
 const SONGS_PER_PAGE = 25;
 let displayedSongs = 0;
-
-// Store the latest search results for our review feature
 let searchResults = [];
 
-// Run a search when the user submits the form
+// Search for songs using the iTunes API
 searchForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -22,6 +20,7 @@ searchForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    // Reset previous search
     songList.replaceChildren();
     searchResults = [];
     displayedSongs = 0;
@@ -44,24 +43,33 @@ searchForm.addEventListener("submit", async function (event) {
 
         const data = await response.json();
 
+        // Keep only song results
         searchResults = data.results.filter(
             song => song.kind === "song"
         );
 
-        displaySongs(searchResults);
+        if (searchResults.length === 0) {
+            searchMessage.textContent = "No songs found.";
+            loadMoreButton.hidden = true;
+            return;
+        }
+
+        // Display the first 25 songs
+        displaySongs();
 
     } catch (error) {
         console.error("Error searching songs:", error);
+
         searchMessage.textContent =
             "Unable to search songs. Please try again.";
+
+        loadMoreButton.hidden = true;
     }
 });
 
-// Display the returned songs
-
+// Display the next batch of songs
 function displaySongs() {
 
-    // Get the next batch of songs
     const nextSongs = searchResults.slice(
         displayedSongs,
         displayedSongs + SONGS_PER_PAGE
@@ -69,14 +77,17 @@ function displaySongs() {
 
     nextSongs.forEach(function (song) {
 
+        // Create song row
         const songRow = document.createElement("article");
         songRow.className = "song-row";
 
+        // Album artwork
         const artwork = document.createElement("img");
         artwork.className = "song-artwork";
         artwork.src = song.artworkUrl100 || "";
         artwork.alt = `${song.collectionName || "Song"} artwork`;
 
+        // Song information
         const songInfo = document.createElement("div");
         songInfo.className = "song-info";
 
@@ -92,7 +103,7 @@ function displaySongs() {
 
         songInfo.append(title, artist, album);
 
-        // Add review button
+        // Add Review button
         const addButton = document.createElement("button");
         addButton.type = "button";
         addButton.className = "add-review";
@@ -105,20 +116,28 @@ function displaySongs() {
 
         addButton.addEventListener("click", function () {
             console.log("Selected song:", song);
+
+            // Review form functionality will go here
         });
 
+        // Add song to the results list
         songRow.append(artwork, songInfo, addButton);
         songList.appendChild(songRow);
     });
 
-    // Update number of displayed songs
+    // Update displayed song count
     displayedSongs += nextSongs.length;
 
-    // Show or hide Load More
+    // Hide button when all results have been displayed
     loadMoreButton.hidden =
         displayedSongs >= searchResults.length;
 
-    // Update search message
+    // Update results message
     searchMessage.textContent =
         `Showing ${displayedSongs} of ${searchResults.length} songs.`;
 }
+
+// Load the next 25 songs when clicked
+loadMoreButton.addEventListener("click", function () {
+    displaySongs();
+});
