@@ -4,6 +4,12 @@ const songInput = document.getElementById("song-input");
 const songList = document.querySelector(".song-list");
 const searchMessage = document.getElementById("search-message");
 const loadMoreButton = document.getElementById("load-more-songs");
+const reviewPanel = document.getElementById("review-panel");
+const reviewForm = document.getElementById("review-form");
+const reviewMessage = document.getElementById("review-message");
+const cancelReviewButton = document.getElementById("cancel-review");
+
+let selectedSong = null;
 
 const SONGS_PER_PAGE = 25;
 let displayedSongs = 0;
@@ -115,9 +121,7 @@ function displaySongs() {
         );
 
         addButton.addEventListener("click", function () {
-            console.log("Selected song:", song);
-
-            // Review form functionality will go here
+            openReviewPanel(song);
         });
 
         // Add song to the results list
@@ -140,4 +144,127 @@ function displaySongs() {
 // Load the next 25 songs when clicked
 loadMoreButton.addEventListener("click", function () {
     displaySongs();
+});
+
+function openReviewPanel(song) {
+    // Require an account before reviewing songs
+    if (!auth.currentUser) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    selectedSong = song;
+
+    // Display the selected song's information
+    document.getElementById("review-song-title")
+        .textContent = song.trackName;
+
+    document.getElementById("review-song-artist")
+        .textContent = song.artistName;
+
+    document.getElementById("review-song-album")
+        .textContent = song.collectionName || "";
+
+    const artwork = document.getElementById("review-artwork");
+    artwork.src = song.artworkUrl100 || "";
+    artwork.alt = `${song.collectionName || "Song"} artwork`;
+
+    // Clear previous form values
+    reviewForm.reset();
+    reviewMessage.textContent = "";
+
+    // Show the review panel
+    reviewPanel.hidden = false;
+
+    // Scroll to it
+    reviewPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// Close the review panel
+cancelReviewButton.addEventListener("click", function () {
+    reviewPanel.hidden = true;
+    selectedSong = null;
+    reviewMessage.textContent = "";
+});
+
+reviewForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const user = auth.currentUser;
+
+    if (!user) {
+        reviewMessage.textContent = "Please log in to save a review.";
+        return;
+    }
+
+    if (!selectedSong || selectedSong.trackId == null) {
+        reviewMessage.textContent = "Please select a valid song.";
+        return;
+    }
+
+    const rating = Number(
+        document.getElementById("review-rating").value
+    );
+
+    const reviewText = document.getElementById("review-text")
+        .value.trim();
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        reviewMessage.textContent = "Please select a rating.";
+        return;
+    }
+
+    const saveButton = document.getElementById("save-review");
+    saveButton.disabled = true;
+    reviewMessage.textContent = "Saving review...";
+
+    try {
+        const reviewRef = db
+            .collection("users")
+            .doc(user.uid)
+            .collection("reviews")
+            .doc(String(selectedSong.trackId));
+
+        // Prevent overwriting an existing review.
+        const existingReview = await reviewRef.get();
+
+        if (existingReview.exists) {
+            reviewMessage.textContent =
+                "You've already reviewed this song. You'll be able to edit it from your library.";
+            return;
+        }
+
+        const reviewData = {
+            songId: selectedSong.trackId,
+            title: selectedSong.trackName,
+            artist: selectedSong.artistName,
+            album: selectedSong.collectionName || "",
+            artworkUrl: selectedSong.artworkUrl100 || "",
+            rating: rating,
+            reviewText: reviewText,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        await reviewRef.set(reviewData);
+
+        reviewMessage.textContent = "Review saved successfully!";
+
+        // Hide the completed form
+        reviewPanel.hidden = true;
+        selectedSong = null;
+        reviewForm.reset();
+
+        alert("Review saved to your TrackRecord library!");
+
+    } catch (error) {
+        console.error("Error saving review:", error);
+
+        reviewMessage.textContent =
+            "Unable to save your review. Please try again.";
+    } finally {
+        saveButton.disabled = false;
+    }
 });

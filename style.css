@@ -520,6 +520,126 @@ main>img {
     }
 }
 
+/* Song review panel */
+#review-panel {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #2D2020;
+    border-radius: 10px;
+}
+
+#review-panel[hidden] {
+    display: none;
+}
+
+#review-panel h2 {
+    margin-top: 0;
+}
+
+.selected-song {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#review-artwork {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.selected-song h3 {
+    margin: 0 0 8px;
+}
+
+.selected-song p {
+    color: #BBBBBB;
+    margin: 5px 0;
+}
+
+#review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#review-form label {
+    color: #EEEEEE;
+    font-weight: bold;
+}
+
+#review-form select,
+#review-form textarea {
+    width: 100%;
+    padding: 13px;
+    color: #FFFFFF;
+    background-color: #1D1616;
+    border: 1px solid #664444;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#review-form textarea {
+    resize: vertical;
+}
+
+.review-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.review-actions button {
+    flex: 1;
+    padding: 13px;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#save-review {
+    background-color: #D84040;
+}
+
+#cancel-review {
+    background-color: #554545;
+}
+
+#save-review:hover {
+    background-color: #A52A2A;
+}
+
+#cancel-review:hover {
+    background-color: #695757;
+}
+
+#review-message {
+    color: #EEEEEE;
+}
+
+@media (max-width: 480px) {
+    #review-panel {
+        padding: 20px;
+    }
+
+    #review-artwork {
+        width: 65px;
+        height: 65px;
+    }
+
+    .selected-song {
+        gap: 12px;
+    }
+
+    .review-actions {
+        flex-direction: column;
+    }
+}
+
 /*profile.html styles */
 #profile-header {
     max-width: 1000px;
