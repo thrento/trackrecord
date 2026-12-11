@@ -31,10 +31,11 @@
         <a href="profile.html" class="return-button">
             ← Return to Profile
         </a>
+
         <!-- Library heading -->
         <section id="library-header">
-            <h2>musicfan01's Library</h2>
-            <p>38 songs reviewed</p>
+            <h2 id="library-username">Loading Library...</h2>
+            <p id="library-count">Loading reviews...</p>
         </section>
 
         <!-- Library filters -->
@@ -48,7 +49,10 @@
                             Search by Song or Artist
                         </label>
 
-                        <input type="search" id="library-search" placeholder="Enter a song or artist...">
+                        <input
+                            type="search"
+                            id="library-search"
+                            placeholder="Enter a song or artist...">
                     </div>
 
                     <div class="filter-group">
@@ -66,6 +70,7 @@
                         </select>
                     </div>
                 </div>
+
                 <button type="submit" id="apply-filters">
                     Apply Filters
                 </button>
@@ -76,82 +81,85 @@
         <section id="library-reviews">
             <h2>All Reviews</h2>
 
-            <div class="song-list">
+            <p id="library-message" role="status" aria-live="polite">
+                Loading reviews...
+            </p>
 
-                <!-- Review 1 -->
-                <article class="song-row">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/dd/50/c7/dd50c790-99ac-d3d0-5ab8-e3891fb8fd52/634904032463.png/100x100bb.jpg"
-                        alt="In Rainbows album cover" class="song-artwork">
-
-                    <div class="song-info">
-                        <h3>Weird Fishes/Arpeggi</h3>
-                        <p>Radiohead</p>
-                    </div>
-
-                    <span class="library-rating" aria-label="5 out of 5 stars">
-                        ★★★★★
-                    </span>
-
-                    <button type="button" class="view-review">
-                        View Review
-                    </button>
-                </article>
-
-                <!-- Review 2 -->
-                <article class="song-row">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fd/4a/77/fd4a77db-0ebc-d043-41a2-f32fa1bb0fb4/dj.qrikkdwj.jpg/100x100bb.jpg"
-                        alt="Discovery album cover" class="song-artwork">
-
-                    <div class="song-info">
-                        <h3>Digital Love</h3>
-                        <p>Daft Punk</p>
-                    </div>
-
-                    <span class="library-rating" aria-label="4 out of 5 stars">
-                        ★★★★☆
-                    </span>
-
-                    <button type="button" class="view-review">
-                        View Review
-                    </button>
-                </article>
-
-                <!-- Review 3 -->
-                <article class="song-row">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/100x100bb.jpg"
-                        alt="Rumours album cover" class="song-artwork">
-
-                    <div class="song-info">
-                        <h3>Dreams</h3>
-                        <p>Fleetwood Mac</p>
-                    </div>
-
-                    <span class="library-rating" aria-label="5 out of 5 stars">
-                        ★★★★★
-                    </span>
-
-                    <button type="button" class="view-review">
-                        View Review
-                    </button>
-                </article>
-
+            <div class="song-list" id="library-song-list">
+                <!-- JavaScript generates saved reviews here -->
             </div>
 
-            <button type="button" id="load-more">
+            <button type="button" id="load-more" hidden>
                 Load More Reviews
             </button>
         </section>
 
-        <dialog id="review-dialog">
-            <h2 id="detail-title">Song Title</h2>
-            <p id="detail-artist">Artist</p>
-            <p id="detail-rating">★★★★★</p>
-            <p id="detail-review">Written review goes here.</p>
+        <!-- Review details popup -->
+
+<!-- Review details and editing popup -->
+<dialog id="review-dialog">
+
+    <!-- View review -->
+    <div id="review-details">
+        <h2 id="detail-title"></h2>
+        <p id="detail-artist"></p>
+        <p id="detail-rating"></p>
+        <p id="detail-review"></p>
+
+        <div class="review-actions">
+            <button type="button" id="edit-review">
+                Edit Review
+            </button>
+
+            <button type="button" id="delete-review">
+                Delete Review
+            </button>
 
             <button type="button" id="close-review">
                 Close
             </button>
-        </dialog>
+        </div>
+    </div>
+
+    <!-- Edit review form -->
+    <form id="edit-review-form" hidden>
+        <h2>Edit Review</h2>
+
+        <label for="edit-rating">Your Rating</label>
+
+        <select id="edit-rating" required>
+            <option value="5">★★★★★ - 5 Stars</option>
+            <option value="4">★★★★☆ - 4 Stars</option>
+            <option value="3">★★★☆☆ - 3 Stars</option>
+            <option value="2">★★☆☆☆ - 2 Stars</option>
+            <option value="1">★☆☆☆☆ - 1 Star</option>
+        </select>
+
+        <label for="edit-review-text">
+            Your Review (Optional)
+        </label>
+
+        <textarea
+            id="edit-review-text"
+            rows="5"
+            maxlength="2000"
+            placeholder="What did you think about this song?"></textarea>
+
+        <div class="review-actions">
+            <button type="submit" id="save-edit">
+                Save Changes
+            </button>
+
+            <button type="button" id="cancel-edit">
+                Cancel
+            </button>
+        </div>
+    </form>
+
+    <p id="review-action-message" role="status" aria-live="polite"></p>
+
+</dialog>
+
     </main>
 
     <footer>
@@ -166,11 +174,16 @@
 
         <p>&copy; 2026 TrackRecord. All rights reserved.</p>
     </footer>
+
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+    <!-- TrackRecord JavaScript -->
     <script src="js/firebaseconfig.js"></script>
     <script src="js/navigation.js"></script>
+    <script src="js/library.js"></script>
 </body>
 
 </html>
